@@ -1,0 +1,149 @@
+/* Хайнань. Спокойная палитра на общей сетке сайта. */
+:root {
+  --paper: #F8F8F4;
+  --ink: #1d3343;
+  --muted: #334957;
+  --rule: #38566c38;
+  --accent: #C2D5EA;
+  --sand: #F3CD8A;
+  --sea: #354E66;
+  --guide: #6687a2;
+  --line-width: 2px;
+}
+html {scroll-padding-top: 88px}
+header {position:sticky; top:0; z-index:10; background:var(--paper); border-color:var(--rule)}
+.brand svg {color:var(--sea)}
+header nav a {position:relative;white-space:nowrap}
+header nav a.current:after {
+  position:absolute;content:"";left:0;bottom:-6px;width:100%;height:3px;
+  background:var(--sand);animation:dash-in .36s ease-out;transform-origin:left;
+}
+@keyframes dash-in {from {transform:scaleX(0)}}
+header .btn {white-space:nowrap}
+.china .hero {background:linear-gradient(100deg,#faf9f4 5%,#f0f5f8 64%,#e4eef6)}
+.hero .tag, .block:not(.night) .tag, .short .tag, .final .tag {color:#455e70}
+.hero .cover {mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.hero h1 {line-height:1.16;margin:15px 0 27px}
+.hero mark {color:var(--sand);padding:0 .14em}
+.hero mark:before {background:var(--sea);inset:.047em 0 -.055em}
+.hero .intro {text-wrap:pretty;max-width:430px}
+.actions .btn {min-width:154px}
+.btn:hover, .packages button:hover {background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.outline:hover, .packages [aria-pressed=true] {color:var(--ink);background:var(--accent);border-color:var(--accent)}
+.btn:active, .btn.outline:active {background:var(--sand)}
+.ask {background:var(--paper);border:1px solid #46678366;color:var(--sea)}
+.ask:before,.ask:after {content:none}
+.ask:hover {background:var(--accent)}
+.facts {background:#e5edf4;border-color:var(--rule)}
+.facts dd {opacity:1;color:#405564}
+.facts dl>div+div {border-left:1px solid #6f8ba650;padding-left:24px}
+.facts dt {color:var(--sea)}
+.soft {background:#edf2f5}
+#stay, .short.soft {background:#f6efe4}
+#stay mark:before, .final mark:before, .short.soft mark:before {background:var(--sand)}
+.program dt:after {background:var(--guide)}
+.program .levels>div, .quote {background:#fffefa;border-color:var(--rule)}
+.quote {border-color:#7b94a8}
+.night {--ink:#203849;--accent:var(--sand);color:#fffefa}
+#skills {background:var(--ink)}
+.pathway:before {background:#f3cd8a59}
+.pathway .lit:after {box-shadow:0 0 0 6px #f3cd8a33}
+.resort {background-image:linear-gradient(90deg,#142e42ed,#183449a6 50%,#102f431a),url(images/resort.jpg)}
+.family {background:#fff9ef}
+.family .rule {border:none;justify-content:space-between}
+.family p {max-width:64ch}
+.family .btn {flex:none}
+.final {background:linear-gradient(#f8f8f4,#ecf2f6)}
+footer {background:#ecf2f6}
+.tide {
+  position:absolute;pointer-events:none;width:48px;left:calc(var(--axis) - 24px);
+  top:var(--start);height:var(--distance);z-index:3;
+}
+.swell {position:absolute;inset:0;overflow:visible;height:100%;stroke-linecap:round}
+.swell .ahead {stroke:#819eb866;stroke-width:var(--line-width)}
+.swell .behind {stroke:var(--guide);stroke-width:var(--line-width)}
+
+/* A solid disc follows the line. Only the translucent outer ring expands. */
+.surge {
+  position:absolute;left:50%;top:0;width:20px;aspect-ratio:1;border-radius:50%;
+  background:var(--sand);will-change:transform;
+}
+.surge::before {
+  content:"";position:absolute;inset:-8px;border-radius:inherit;
+  background:rgb(243 205 138 / 45%);box-shadow:0 0 13px 3px rgb(238 182 98 / 32%);
+  animation:glow 4.8s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,100% {transform:scale(.84);opacity:.58}
+  50% {transform:scale(1.16);opacity:1}
+}
+.node:after,.node.active:after {display:none}
+.node:before {
+  right:calc(100% + 42px);height:1px;
+  background:repeating-linear-gradient(90deg,var(--guide) 0 3px,transparent 3px 9px);
+}
+.landmark {
+  position:absolute;left:-30px;top:var(--dot);width:16px;aspect-ratio:1;
+  transform:translate(-50%,-50%);pointer-events:none;
+  border:var(--line-width) solid var(--guide);border-radius:50%;
+  transition:background-color .35s,border-color .35s,box-shadow .45s;
+}
+.night .landmark {border-color:var(--accent)}
+.node.active>.landmark {
+  background:var(--sand);border-color:var(--sand);
+  box-shadow:0 0 0 6px rgb(243 205 138 / 32%),0 0 18px 5px rgb(238 182 98 / 28%);
+}
+.final .landmark {left:0;width:22px}
+.final .node:before {right:15px}
+.family .node,.short .node {--dot:34px}
+@media (max-width:1220px) {
+  header,header nav {gap:18px}
+  header .brand {font-size:14px;letter-spacing:.23em}
+  header .btn {padding-inline:14px}
+  .actions .btn {min-width:auto}
+}
+@media (max-width:1060px) {
+  header,header nav {gap:14px}
+  header nav {font-size:13px}
+  header .brand {letter-spacing:.17em;font-size:13px}
+  header .brand svg {width:37px}
+  header .btn {font-size:13px}
+}
+@media (max-width:960px) {
+  html {scroll-padding-top:80px}
+  header nav {gap:0;font-size:17px}
+  header nav a.current:after {width:40px;bottom:5px}
+  header .brand {font-size:15px;letter-spacing:.25em}
+  .facts dl>div+div {padding-left:14px}
+  .landmark {width:14px;left:-24px}
+  .node:before {right:calc(100% + 34px)}
+  .surge {width:17px}
+  .surge::before {inset:-7px}
+  .family .rule {display:block}
+  .family .btn {margin-top:24px}
+}
+@media (max-width:760px) {
+  html {scroll-padding-top:70px}
+  header {height:70px}
+  header .brand {font-size:clamp(12px,3.7vw,15px)}
+  header.open nav {max-height:calc(100dvh - 70px);overflow-y:auto}
+  .china .hero {padding-top:0;padding-bottom:42px}
+  .china .hero .cover {mask-image:none;height:clamp(215px,66vw,365px)}
+  .hero .node {padding-top:25px;--dot:33px}
+  .hero h1 {margin-top:12px;margin-bottom:19px}
+  .facts dl {gap:22px 8px}
+  .facts dl>div:nth-child(odd) {border:0;padding:0}
+  .facts dt {font-size:clamp(21px,5.65vw,30px)}
+  .facts dd {font-size:9px}
+  .tide {z-index:1}
+  .surge {width:15px}
+  .surge::before {inset:-6px}
+  .landmark {left:-26px}
+  .final .landmark {width:20px}
+  .family .btn {font-size:14px}
+  .mobile-price {padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce) {
+  .surge::before {animation:none}
+  .motion mark:before {transform:none!important}
+}
